@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Checker - Final</title>
+<style>
+    body {
+        font-family: 'Arial Black', sans-serif;
+        background: #050505;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        color: white;
+        transition: background 0.05s;
+        overflow-x: hidden;
+        flex-direction: column;
+    }
+
+    .container {
+        background: rgba(10, 10, 10, 0.98);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 60px rgba(0,0,0,1);
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+        border: 1px solid #444;
+        position: relative;
+    }
+
+    input, select {
+        width: 100%; padding: 12px; margin: 10px 0;
+        border-radius: 8px; border: 1px solid #555;
+        background: #111; color: #00ffcc; font-family: monospace;
+        box-sizing: border-box;
+    }
+
+    button {
+        width: 100%; padding: 18px; margin-top: 15px;
+        border: none; border-radius: 8px;
+        background: linear-gradient(90deg, #ff0055, #ffcc00);
+        color: #000; font-size: 1.2rem; font-weight: 900;
+        cursor: pointer; text-transform: uppercase;
+    }
+
+    #result { margin-top: 25px; display: none; padding: 20px; border-radius: 15px; }
+
+    .genius-mode { border: 6px solid #00ff80; box-shadow: 0 0 50px #00ff80; }
+    .dumb-mode { border: 6px solid #ff0000; box-shadow: 0 0 40px #ff0000; }
+
+    .log-line { font-family: 'Courier New', monospace; font-weight: bold; margin: 8px 0; font-size: 0.85rem; text-align: left; color: #ff0000; }
+
+    /* QR styling */
+    #qrCode {
+        margin-top: 25px;
+        width: 200px;
+        height: 200px;
+    }
+</style>
+</head>
+<body id="masterBody">
+
+<div class="container" id="mainCard">
+    <h1>CHARACTER SCANNER</h1>
+    <input type="text" id="name" placeholder="TARGET NAME...">
+    <input type="date" id="dob">
+    <select id="gender">
+        <option value="">SELECT GENDER</option>
+        <option value="male">MALE</option>
+        <option value="female">FEMALE</option>
+    </select>
+    <button onclick="executeScan()">INITIATE DEEP SCAN</button>
+
+    <div id="result">
+        <h2 id="statusHeadline"></h2>
+        <div id="terminalLogs"></div>
+    </div>
+
+    <!-- QR Code -->
+    <div id="qrContainer">
+        <h3>Scan to open this page:</h3>
+        <img id="qrCode" src="https://chart.googleapis.com/chart?cht=qr&chs=200x200&chl=https://yourusername.github.io/character-checker/" alt="QR Code">
+    </div>
+</div>
+
+<script>
+const winSnd = new Audio('https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3');
+const failSnd = new Audio('https://assets.mixkit.co/active_storage/sfx/253/253-preview.mp3');
+
+function executeScan() {
+    const nameInput = document.getElementById('name').value.trim().toLowerCase();
+    const card = document.getElementById('mainCard');
+    const body = document.getElementById('masterBody');
+    const res = document.getElementById('result');
+    const head = document.getElementById('statusHeadline');
+    const logs = document.getElementById('terminalLogs');
+
+    res.style.display = 'block';
+    card.style.animation = 'none';
+    body.style.animation = 'none';
+    logs.innerHTML = '';
+
+    if (!nameInput) return alert("NO TARGET SPECIFIED.");
+
+    if (nameInput === 'safal') {
+        winSnd.play();
+        res.className = 'genius-mode';
+        head.innerHTML = "<span style='color:#00ff80'>GOD-TIER GENIUS DETECTED</span>";
+        logs.innerHTML = "<p class='log-line' style='color:#00ff80'>> IQ: UNQUANTIFIABLE</p>";
+    } else {
+        failSnd.play();
+        res.className = 'dumb-mode';
+        head.innerHTML = "YOU ARE FUCKING DUMB";
+        card.style.animation = 'ultraShake 0.1s infinite';
+        body.style.animation = 'emergencyFlash 0.1s infinite';
+
+        const customMsg = nameInput === 'sugam' ? "> TARGET: SUGAM (ERROR 404: BRAIN NOT FOUND)" : "> TARGET: FAILURE";
+        logs.innerHTML = `
+            <p class='log-line'>${customMsg}</p>
+            <p class='log-line'>> STATUS: ABSOLUTE MORON</p>
+            <p class='log-line'>> SUGGESTION: SELL YOUR PHONE AND BUY A BRAIN</p>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
